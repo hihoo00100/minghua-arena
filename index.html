@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>名画擂台</title>
+  <link rel="icon" href="名画擂台素材/界面/蒙娜丽莎头像.webp">
+  <link rel="stylesheet" href="名画擂台素材/字体/手写字.css">
+  <link rel="stylesheet" href="名画擂台素材/画室.css">
+  <link rel="stylesheet" href="名画擂台素材/选角.css">
+  <link rel="stylesheet" href="名画擂台素材/账号入口.css">
+  <script defer src="名画擂台素材/选角.js"></script>
+  <script defer src="名画擂台素材/角色动画/独立动作.js"></script>
+  <script defer src="名画擂台素材/角色播放.js"></script>
+  <script defer src="名画擂台素材/交手原声.js"></script>
+  <script defer src="名画擂台素材/音频.js"></script>
+  <script defer src="名画擂台素材/账号入口.js"></script>
+  <script defer src="名画擂台素材/题库.js"></script>
+  <script defer src="名画擂台素材/表格/jszip.min.js"></script>
+  <script defer src="名画擂台素材/表格/导入题库.js"></script>
+  <script defer src="名画擂台素材/对局设置.js"></script>
+  <script defer src="名画擂台素材/擂台.js"></script>
+</head>
+<body>
+  <main class="arena" aria-label="名画擂台双人答题游戏">
+    <section class="auth-screen" aria-label="账号注册与登录">
+      <div class="auth-card" role="region" aria-labelledby="auth-title">
+        <img class="auth-mark" src="名画擂台素材/界面/擂台标题.webp" alt="名画擂台">
+        <p class="auth-kicker">画师入场</p>
+        <h1 id="auth-title">欢迎回来</h1>
+        <p class="auth-intro">登录后继续答题对决</p>
+        <form class="auth-form" novalidate>
+          <label for="auth-email">邮箱</label>
+          <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+          <div class="auth-code-row" hidden>
+            <div class="auth-field">
+              <label for="auth-code">邮箱验证码</label>
+              <input id="auth-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="输入 6 位验证码" required>
+            </div>
+            <button class="send-code" type="button">获取验证码</button>
+          </div>
+          <label for="auth-password">密码</label>
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="输入体验密码" required>
+          <label for="auth-confirm" hidden>确认密码</label>
+          <input id="auth-confirm" name="confirm" type="password" autocomplete="new-password" minlength="8" placeholder="再次输入密码" required hidden>
+          <p class="auth-message" role="status" aria-live="polite"></p>
+          <button class="auth-submit" type="submit">登录并进入</button>
+        </form>
+        <p class="auth-switch">还没有账号？ <button type="button" class="auth-toggle">注册</button></p>
+      </div>
+    </section>
+    <section class="picker" aria-labelledby="pick-title">
+      <button class="settings-open" type="button" aria-haspopup="dialog" aria-controls="duel-settings">设置</button>
+      <p class="settings-note" role="status" hidden></p>
+      <dialog id="duel-settings" aria-labelledby="settings-title">
+        <form class="settings-form">
+          <h2 id="settings-title">对局设置</h2>
+          <label for="round-count">每局题数</label>
+          <div class="settings-count">
+            <input id="round-count" name="count" type="number" min="1" step="1" required inputmode="numeric" aria-describedby="count-range">
+            <div class="count-presets" role="group" aria-label="快捷题数">
+              <button type="button" value="10">10 题</button>
+              <button type="button" value="20">20 题</button>
+              <button type="button" value="30">30 题</button>
+            </div>
+          </div>
+          <p id="count-range" class="settings-help" hidden>每轮随机不重复，题库用完后重新抽取。</p>
+          <fieldset class="damage-points"><legend>答对一题扣血</legend>
+            <label><input type="radio" name="damagePoints" value="10" checked>10 血</label>
+            <label><input type="radio" name="damagePoints" value="5">5 血</label>
+          </fieldset>
+          <div class="bank-heading"><strong>当前题库</strong><button class="use-default" type="button">恢复内置题库</button></div>
+          <output class="bank-summary" aria-live="polite"></output>
+          <p class="settings-help" id="csv-help">每行一题，答案填 A–D。配图可选：插入 PNG 或 JPG 浮动图片，将左上角放在本行 G 列。</p>
+          <div class="bank-actions">
+            <label class="upload-control">上传题目<input id="bank-file" type="file" accept=".xlsx,.csv" aria-label="上传 Excel 或 CSV 题库" aria-describedby="csv-help"></label>
+            <a href="名画擂台素材/题目模板.xlsx" download="名画擂台-题目模板.xlsx">下载题目模板</a>
+          </div>
+          <p class="settings-error" role="alert" hidden></p>
+          <footer><button class="cancel-settings" type="button">取消</button><button class="save-settings" type="submit">保存设置</button></footer>
+        </form>
+      </dialog>
+      <h1 id="pick-title">选择出战角色</h1>
+      <div class="teams" role="group" aria-label="选择要更换角色的一方">
+        <button class="team red" type="button"><img alt=""><span><b>红方</b><strong></strong><small></small></span></button>
+        <i aria-hidden="true">VS</i>
+        <button class="team blue" type="button"><img alt=""><span><b>蓝方</b><strong></strong><small></small></span></button>
+      </div>
+      <div class="roster" role="group" aria-label="十二位出战角色"></div>
+      <button class="begin" type="button"><img src="名画擂台素材/选角/开始对决.webp" alt="开始对决"></button>
+      <span class="pick-live live" role="status"></span>
+    </section>
+    <section class="duel-intro" aria-label="对决开场" hidden>
+      <figure class="intro-player intro-red"><img alt=""><figcaption><small>红方</small><strong></strong></figcaption></figure>
+      <div class="paint-crossing" aria-hidden="true"><i class="red-sweep"></i><i class="blue-sweep"></i></div>
+      <div class="intro-pk">
+        <svg class="paint-drops" viewBox="-110 -85 220 170" aria-hidden="true">
+          <g fill="#bf4127"><ellipse cx="-68" cy="-40" rx="12" ry="4" transform="rotate(30 -68 -40)"/><circle cx="-89" cy="-48" r="3"/><ellipse cx="32" cy="-57" rx="3" ry="9" transform="rotate(30 32 -57)"/><circle cx="44" cy="-72" r="2.6"/><ellipse cx="68" cy="31" rx="8" ry="3" transform="rotate(27 68 31)"/></g>
+          <g fill="#227e9d"><ellipse cx="70" cy="-37" rx="11" ry="3.6" transform="rotate(-29 70 -37)"/><circle cx="89" cy="-47" r="3"/><ellipse cx="-49" cy="47" rx="12" ry="4" transform="rotate(-42 -49 47)"/><circle cx="-64" cy="63" r="3.3"/><circle cx="21" cy="55" r="3"/></g>
+        </svg>
+        <img class="ink-mark" src="名画擂台素材/选角/手绘PK.svg" alt="PK">
+      </div>
+      <figure class="intro-player intro-blue"><img alt=""><figcaption><small>蓝方</small><strong></strong></figcaption></figure>
+    </section>
+    <div class="match" hidden>
+    <div class="studio" aria-hidden="true"></div>
+    <canvas class="actors" width="1672" height="546" role="img" aria-label="蒙娜丽莎举着画笔，梵高手持向日葵盾"></canvas>
+    <div class="duel-pair" hidden aria-hidden="true"><img alt=""><img alt=""></div>
+    <header class="scoreboard">
+      <section class="player-hud mona" aria-label="左方选手">
+        <div class="name-line"><span>蒙娜丽莎</span><output>100/100</output></div>
+        <div class="health" role="meter" aria-label="蒙娜丽莎血量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div>
+      </section>
+      <h1><img src="名画擂台素材/界面/擂台标题.webp" alt="名画擂台"></h1>
+      <div class="round">第 1 / 10 题</div>
+      <section class="player-hud van" aria-label="右方选手">
+        <div class="name-line"><span>梵高</span><output>100/100</output></div>
+        <div class="health" role="meter" aria-label="梵高血量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div>
+      </section>
+    </header>
+    <div class="damage" hidden aria-hidden="true">−10</div>
+    <div class="seats" aria-label="双人抢答区">
+      <section class="seat mona" aria-label="左方，蒙娜丽莎"></section>
+      <figure class="shared-art" aria-label="双方共享画板">
+        <div class="art-window"></div>
+        <figcaption>准备中</figcaption>
+      </figure>
+      <section class="seat van" aria-label="右方，梵高"></section>
+    </div>
+    <section class="result" aria-labelledby="result-title" hidden>
+      <h2 id="result-title"></h2>
+      <p class="result-score"></p>
+      <button type="button" class="again">再来一局</button>
+    </section>
+    <p class="live" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+    <p class="problem" role="alert" hidden></p>
+  </main>
+  <template id="seat-template">
+    <div class="play-area">
+      <span class="seat-status">准备中</span>
+      <div class="answer-flow">
+        <h2 class="question"></h2>
+        <div class="options" role="group" aria-label="四个选项">
+          <button type="button" disabled><span class="letter">A</span><span class="answer-text"></span></button>
+          <button type="button" disabled><span class="letter">B</span><span class="answer-text"></span></button>
+          <button type="button" disabled><span class="letter">C</span><span class="answer-text"></span></button>
+          <button type="button" disabled><span class="letter">D</span><span class="answer-text"></span></button>
+        </div>
+      </div>
+    </div>
+  </template>
+</body>
+</html>

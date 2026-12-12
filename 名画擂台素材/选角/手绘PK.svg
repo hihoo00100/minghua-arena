@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170">
+  <defs>
+    <filter id="bristle" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".13 .23" numOctaves="2" seed="8" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.8"/>
+    </filter>
+    <linearGradient id="red" x2=".6" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f96e36"/><stop offset=".55" stop-color="#d74421"/><stop offset="1" stop-color="#9f2618"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".6" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#49b9c5"/><stop offset=".55" stop-color="#167e9d"/><stop offset="1" stop-color="#164f72"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#bristle)" stroke="#fff0ca" stroke-width="7" stroke-linejoin="round" paint-order="stroke fill">
+    <path fill="url(#red)" fill-rule="evenodd" d="M13 60 Q47 24 91 22 Q126 18 126 47 Q122 82 65 99 L45 144 36 141 31 150 24 146 20 150 43 77 53 56 29 68 34 58 Z M72 72 Q99 62 102 47 Q94 43 83 48 Z"/>
+    <path fill="url(#blue)" d="M129 48 L158 26 164 28 154 56 140 84 Q173 57 205 25 L221 19 217 30 230 22 Q206 51 159 92 Q176 107 212 121 L224 131 213 130 218 137 204 135 208 141 Q175 135 134 112 L120 148 111 145 106 153 98 152 115 96 Z"/>
+    <g stroke="none">
+      <path fill="#ffbe77" opacity=".75" d="M26 57 Q67 24 99 27 Q62 30 26 57ZM32 132 58 64 37 126ZM64 90 Q97 82 113 62 Q102 83 64 92Z"/>
+      <path fill="#9edce0" opacity=".85" d="M108 137 134 52 139 47 113 124ZM151 84 210 32 183 60ZM151 106 Q179 124 206 130 Q180 128 151 109Z"/>
+      <path fill="#b4341c" d="M14 65 33 53 14 68ZM17 150 34 104 22 146Z"/>
+      <path fill="#175f80" d="M119 156 130 127 122 153ZM205 144 186 135 210 142Z"/>
+    </g>
+  </g>
+</svg>

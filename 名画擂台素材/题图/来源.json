@@ -1,0 +1,50 @@
+{
+  "作品题图": [
+    {
+      "文件": "神奈川冲浪里.webp",
+      "馆藏标题": "Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave, from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei)",
+      "作者": "Katsushika Hokusai",
+      "年代": "ca. 1830–32",
+      "馆藏": "The Metropolitan Museum of Art",
+      "馆藏页": "https://www.metmuseum.org/art/collection/search/45434",
+      "馆藏图片": "https://images.metmuseum.org/CRDImages/as/web-large/DP130155.jpg",
+      "权利": "公有领域，大都会艺术博物馆 Open Access（CC0）"
+    },
+    {
+      "文件": "苹果与报春花.webp",
+      "馆藏标题": "Still Life with Apples and a Pot of Primroses",
+      "作者": "Paul Cézanne",
+      "年代": "ca. 1890",
+      "馆藏": "The Metropolitan Museum of Art",
+      "馆藏页": "https://www.metmuseum.org/art/collection/search/435882",
+      "馆藏图片": "https://images.metmuseum.org/CRDImages/ep/web-large/DT47.jpg",
+      "权利": "公有领域，大都会艺术博物馆 Open Access（CC0）"
+    },
+    {
+      "文件": "麦田与柏树.webp",
+      "馆藏标题": "Wheat Field with Cypresses",
+      "作者": "Vincent van Gogh",
+      "年代": "1889",
+      "馆藏": "The Metropolitan Museum of Art",
+      "馆藏页": "https://www.metmuseum.org/art/collection/search/436535",
+      "馆藏图片": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-42549-001.jpg",
+      "权利": "公有领域，大都会艺术博物馆 Open Access（CC0）"
+    },
+    {
+      "文件": "戴草帽的自画像.webp",
+      "馆藏标题": "Self-Portrait with a Straw Hat (obverse: The Potato Peeler)",
+      "作者": "Vincent van Gogh",
+      "年代": "1887",
+      "馆藏": "The Metropolitan Museum of Art",
+      "馆藏页": "https://www.metmuseum.org/art/collection/search/436532",
+      "馆藏图片": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1502_cropped2.jpg",
+      "权利": "公有领域，大都会艺术博物馆 Open Access（CC0）"
+    }
+  ],
+  "署名与开放获取政策": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "课件插画": {
+    "画室插画.webp": "为文字题生成的画室静物插画。",
+    "共享画板.webp": "为本课件生成的木质展示画板。",
+    "PK占位.webp": "为文字题生成的擂台 PK 占位插画。"
+  }
+}

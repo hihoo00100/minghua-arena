@@ -1,0 +1,166 @@
+:root {
+  color-scheme: light;
+  font-family: ArenaInk, "Kaiti SC", KaiTi, STKaiti, serif;
+  color: #23190f;
+  background: #332b25;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; }
+button { color: inherit; font-family: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+button:disabled { opacity: 1; color: inherit; cursor: default; }
+button:focus-visible { outline: max(3px,.25cqw) solid var(--accent, #ce5339); outline-offset: -.38cqw; }
+[hidden] { display: none !important; }
+.arena {
+  width: min(100vw, 177.6833vh); width: min(100vw, 177.6833svh);
+  aspect-ratio: 1672/941; position: relative; isolation: isolate; container-type: inline-size;
+  overflow: hidden; user-select: none; background: #f6e6ce;
+}
+.studio, .actors { position: absolute; left: 0; top: 0; width: 100%; height: 58.02%; }
+.studio { background: url("画室净景.webp") center bottom / cover no-repeat; }
+.actors { pointer-events: none; }
+.scoreboard { position: absolute; inset: 0 0 auto; height: 20%; pointer-events: none; }
+.audio-toggle { position:absolute; z-index:5; top:2.1cqw; right:2.2cqw; pointer-events:auto; padding:.42em .8em; border:1px solid #835b40; border-radius:999px; color:#563b2a; background:#f7eddaee; font:600 clamp(12px,1.05cqw,18px)/1.2 inherit; cursor:pointer; }
+.audio-toggle:hover { background:#fff7e8; }
+.audio-toggle:focus-visible { outline:3px solid #bf4127; outline-offset:3px; }
+h1 { position: absolute; margin: 0; top: 0; left: 35%; width: 30%; height: 80%; }
+h1 img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.round {
+  position: absolute; top: 66%; left: 41.05%; width: 17.9%; height: 32%;
+  display: grid; place-items: center; background: url("界面/题号牌.webp") center / 100% 100% no-repeat;
+  font-size: 2.52cqw; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.mona { --accent: #d95635; --fill: #fa7941; --dark: #773520; --paper: url("界面/朱红题板.webp"); --button: url("界面/朱红选项.webp"); --brush: url("界面/朱红笔刷.webp"); --palette: url("界面/橙调色盘.webp"); }
+.van { --accent: #2a7aa6; --fill: #5bb7df; --dark: #254771; --paper: url("界面/湖蓝题板.webp"); --button: url("界面/湖蓝选项.webp"); --brush: url("界面/湖蓝笔刷.webp"); --palette: url("界面/蓝调色盘.webp"); }
+.player-hud { position: absolute; width: 34.55%; top: 2.5%; height: 85%; background: center / 100% 100% no-repeat; }
+.player-hud.mona { left: .3%; --plate: url("界面/朱红状态底板.webp"); --portrait: url("界面/蒙娜丽莎头像.webp"); --in-left: 33%; --in-right: 4.5%; }
+.player-hud.van { right: .3%; --plate: url("界面/湖蓝状态底板.webp"); --portrait: url("界面/梵高头像.webp"); --in-left: 4.5%; --in-right: 33%; }
+.player-hud::before, .player-hud::after { content: ""; position: absolute; background-position: center; background-repeat: no-repeat; background-size: 100% 100%; }
+.player-hud::before { top: 14.5%; bottom: 5.5%; left: 14%; right: 0; background-image: var(--plate); }
+.player-hud::after { top: 0; left: 0; height: 100%; aspect-ratio: 1; background-image: var(--portrait); }
+.player-hud.van::before { left: 0; right: 14%; }
+.player-hud.van::after { left: auto; right: 0; }
+.name-line, .health { z-index: 1; position: absolute; left: var(--in-left); right: var(--in-right); display: flex; }
+.name-line { top: 20.6%; height: 34%; align-items: center; justify-content: space-between; gap: .35cqw; font-size: 3cqw; white-space: nowrap; }
+.name-line output { font: bold 2cqw/1 Georgia, "Times New Roman", serif; font-variant-numeric: tabular-nums; }
+.health { top: 57%; height: 22%; gap: .16cqw; align-items: stretch; }
+.health i { display: block; flex: 1; background: linear-gradient(to right, var(--fill) var(--remaining,100%), #fff4df var(--remaining,100%)); border: max(1px,.14cqw) solid #322313; border-radius: 17% 13% 16% 14%; box-shadow: inset 0 -.16cqw 0 #3a1b1719; }
+.health i:nth-child(3n) { transform: rotate(.7deg); }
+.health i.empty { background: #fff4df; box-shadow: none; }
+.player-hud.hit .health { animation: health-hit .38s ease-out; }
+@keyframes health-hit { 25% { transform: translateX(-.35cqw); } 55% { transform: translateX(.29cqw); } }
+.damage {
+  z-index: 2; position: absolute; left: 74%; top: 24%; transform: rotate(-9deg);
+  color: #b53823; font-size: 4.9cqw; font-weight: 900;
+  paint-order: stroke fill; -webkit-text-stroke: .48cqw #fff4ca; text-shadow: .14cqw .26cqw #432b21;
+  pointer-events: none; animation: damage .84s ease-out both;
+}
+.damage.on-left { left: 21.5%; }
+@keyframes damage { 0% { opacity: 0; transform: translateY(.65cqw) scale(.6) rotate(-10deg); } 20% { opacity: 1; transform: scale(1.12) rotate(-8deg); } 74% { opacity: 1; } 100% { opacity: 0; transform: translateY(-1.4cqw) rotate(-8deg); } }
+.seats {
+  position: absolute; inset: 51.75% 0 0; display: grid; align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .78fr) minmax(0, 1fr); gap: .2cqw;
+  grid-template-areas: "left art right";
+}
+.seat { position: relative; min-width: 0; background: var(--paper) center / 100% 100% no-repeat; }
+.seat.mona { grid-area: left; }
+.seat.van { grid-area: right; }
+.shared-art {
+  grid-area: art; position: relative; min-height: 0; margin: -.75cqw 0 .25cqw;
+  background: url("题图/共享画板.webp") center / 100% 100% no-repeat;
+}
+.art-window { position: absolute; inset: 12% 6% 15%; display: grid; place-items: center; }
+.art-window img { position: absolute; width: 100%; height: 100%; object-fit: contain; }
+.shared-art figcaption {
+  position: absolute; inset: auto 4% 5%; height: 9%; display: grid; place-items: center;
+  font-size: max(15px, 1.75cqw); line-height: 1; text-align: center; color: #654728;
+}
+.seat-status {
+  position: absolute; top: -2%; left: 6%; width: 36%; height: 13%; pointer-events: none;
+  display: grid; place-items: center; padding-bottom: .1em;
+  background: var(--brush) center / 100% 100% no-repeat; color: #fff9e7;
+  text-shadow: 0 .045em .06em var(--dark); font-size: 2.15cqw; white-space: nowrap;
+}
+.seat.van .seat-status { left: auto; right: 6%; }
+.seat[data-state="waiting"] .options button { color: #645847; }
+.answer-flow {
+  position: absolute; inset: 14.2% 4.8% 4.6%;
+  display: flex; flex-direction: column; gap: max(4px, .43cqw);
+  overflow: clip;
+  --text-scale: 1;
+  --heading-size: max(17px, 2.1cqw);
+  --long-heading-size: max(16px, 1.85cqw);
+  --option-size: max(16px, 1.98cqw);
+}
+.question {
+  position: relative; flex: none; margin: 0; padding: .08em .2em .26em;
+  text-align: center; text-wrap: balance; overflow-wrap: anywhere;
+  font-size: calc(var(--heading-size) * var(--text-scale)); line-height: 1.14; font-weight: normal;
+}
+.question.long { font-size: calc(var(--long-heading-size) * var(--text-scale)); }
+.question::after {
+  content: ""; position: absolute; left: 13%; right: 13%; bottom: 0; height: .31cqw;
+  background: var(--brush) center / 100% 100% no-repeat; opacity: .48;
+}
+.options {
+  flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(min(44px, 3.6cqw), auto); gap: max(3px, .32cqw);
+}
+.options button, .again {
+  position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center;
+  border: 0; padding: .18cqw .68cqw; background: var(--button) center / 100% 100% no-repeat;
+  font-size: 3.23cqw; line-height: 1; gap: 1.15cqw;
+}
+.letter { font-family: Georgia, "Times New Roman", serif; font-weight: bold; font-size: .83em; }
+.options button {
+  display: grid; grid-template-columns: 1.25em minmax(0, 1fr); text-align: start; touch-action: none;
+  gap: .65em; padding: .2em 1.45em .2em .9em;
+  font-size: calc(var(--option-size) * var(--text-scale)); line-height: 1.19;
+  background: none; border-image: var(--button) 36 48 fill / .9cqw 1.25cqw stretch;
+}
+.options .letter { text-align: center; }
+.answer-text { min-width: 0; overflow-wrap: anywhere; white-space: pre-line; }
+.options button:enabled:active { filter: brightness(.92); }
+@media (hover:hover) {
+  .options button:enabled:hover, .again:hover { filter: brightness(.96) saturate(1.12); }
+}
+.good::before, .bad::before { content: ""; position: absolute; z-index: -1; inset: 5% 1.5%; border-radius: 1.1cqw; }
+.good::before { background: #bcd98cca; }
+.bad::before { background: #f5a48cc7; }
+.good::after, .bad::after { position: absolute; top: 9%; right: 5%; color: #315c27; font: bold 1.5cqw/1 system-ui,sans-serif; content: "✓"; }
+.bad::after { content: "×"; color: #922f22; }
+.result {
+  position: absolute; left: 17%; right: 17%; top: 52%; bottom: 1.3%;
+  display: flex; flex-flow: column; align-items: center; justify-content: center;
+  background: url("界面/朱红题板.webp") center / 100% 100% no-repeat; text-align: center;
+}
+.result h2 { font-size: 5.8cqw; font-weight: normal; margin: 0; }
+.result-score { font-size: 2.65cqw; margin: 1cqw 1cqw 1.8cqw; }
+.again { background-image: url("界面/朱红选项.webp"); min-width: 19cqw; min-height: 4.8cqw; font-size: 2.8cqw; }
+.live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.problem { position: absolute; z-index: 4; top: 40%; left: 15%; right: 15%; padding: 1em; background: #fff5dd; color: #823c22; text-align: center; }
+@media (prefers-reduced-motion: reduce) {
+  .damage, .player-hud.hit .health { animation: none; }
+}
+@media (orientation:portrait) {
+  .arena { width: 100%; aspect-ratio: auto; min-height: 100svh; }
+  .studio { height: 55%; }
+  .actors { height: 31%; }
+  .actors { object-fit: contain; object-position: center bottom; }
+  .scoreboard { height: 17vw; }
+  .seats { top: 30%; bottom: .4%; gap: .5cqw; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: minmax(0,.48fr) minmax(0,1fr); grid-template-areas: "art art" "left right"; }
+  .shared-art { height: 100%; aspect-ratio: 1.27; max-width: 94%; margin: 0; justify-self: center; }
+  .shared-art figcaption { font-size: max(12px, 2.8cqw); }
+  .seat-status { font-size: 4.25cqw; width: 55%; top: -1%; height: 11%; }
+  .answer-flow { inset: 12% 4.5% 4.2%; }
+  .answer-flow {
+    --heading-size: max(16px, 3.95cqw);
+    --long-heading-size: max(15px, 3.55cqw);
+    --option-size: max(15px, 3.85cqw);
+  }
+  .options { grid-auto-rows: minmax(min(44px, 6svh), auto); }
+  .options button { gap: .25em; padding-inline: .5em 1em; border-image-width: 1.8cqw 2.5cqw; }
+  .result { top: 38%; bottom: 4%; left: 2%; right: 2%; }
+  .result h2 { font-size: 11cqw; }
+  .result-score,.again { font-size: 5cqw; }
+  .again { min-width: 40cqw; min-height: 11cqw; }
+}
